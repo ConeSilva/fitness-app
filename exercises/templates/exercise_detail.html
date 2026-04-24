@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <title>{{ exercise.name }}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/workout_detail.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <div class="workout-header">
+        <a href="{% url 'exercises' %}" class="back-btn">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="workout-title">{{ exercise.name }}</h1>
+        <div style="width: 40px;"></div> <!-- Spacer for centering -->
+    </div>
+    
+    <div class="content-container">
+        {% if exercise.image %}
+            <img src="{{ exercise.image.url }}" alt="{{ exercise.name }}" class="exercise-image">
+        {% else %}
+            <div class="exercise-image-placeholder">
+                <i class="bi bi-image"></i>
+            </div>
+        {% endif %}
+        
+        <div class="exercise-meta">
+            {% if exercise.muscle_group %}
+            <div class="meta-item">
+                <i class="bi bi-activity"></i>
+                <span><strong>Grupo/s Muscular/es:</strong> {{ exercise.muscle_group }}</span>
+            </div>
+            {% endif %}
+            
+            {% if exercise.object %}
+            <div class="meta-item">
+                <i class="bi bi-box"></i>
+                <span><strong>Objeto/s:</strong> {{ exercise.object }}</span>
+            </div>
+            {% endif %}
+            
+            <div class="meta-item">
+                <i class="bi bi-clock"></i>
+                <span><strong>Duración:</strong> {{ exercise.get_duration_formatted }}</span>
+            </div>
+        </div>
+        
+        <div class="exercise-description">
+            {{ exercise.description }}
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

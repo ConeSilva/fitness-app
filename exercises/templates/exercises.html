@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}Ejercicios{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/exercises.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Start Workout Button -->
+    {% if next_workout %}
+    <a href="{% url 'workout_session' next_workout.id %}" class="btn btn-primary start-workout-btn">
+    <i class="bi bi-play-circle-fill"></i>
+    Comenzar Entrenamiento
+    </a>
+    
+    {% else %}
+    <div class="alert alert-warning text-center" style="margin: 30px auto; max-width: 400px;">
+        <i class="bi bi-exclamation-triangle"></i>
+        No hay rutinas disponibles para tu grupo.
+    </div>
+    {% endif %}
+
+    <!-- Workouts Section -->
+    <h2 class="section-title">Rutinas</h2>
+    
+    {% if workouts %}
+        {% for workout in workouts %}
+        <a href="{% url 'workout_detail' workout.id %}" class="workout-card">
+            <div class="workout-info">
+                <div class="workout-name">{{ workout.name }}</div>
+                <div class="workout-meta">
+                    <i class="bi bi-clock"></i> {{ workout.get_exercise_count }} ejercicios
+                </div>
+            </div>
+            <i class="bi bi-chevron-right workout-arrow"></i>
+        </a>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            No hay rutinas disponibles para tu grupo.
+        </div>
+    {% endif %}
+    
+    <!-- Exercises Section -->
+    <h2 class="section-title">Todos los Ejercicios</h2>
+    
+    {% if exercises %}
+        <div class="exercises-grid">
+            {% for exercise in exercises %}
+            <a href="{% url 'exercise_detail' exercise.id %}" class="exercise-icon-card">
+                {% if exercise.image %}
+                    <img 
+                        src="{{ exercise.image.url }}" 
+                        alt="{{ exercise.name }}" 
+                        class="exercise-icon-image" 
+                        onerror="this.onerror=null; this.src='{% static 'images/no-image-placeholder.jpg' %}';">
+                {% else %}
+                    <div class="exercise-icon-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                {% endif %}
+                <span class="exercise-icon-name">{{ exercise.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            No hay ejercicios disponibles.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

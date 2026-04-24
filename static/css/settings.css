@@ -1,0 +1,651 @@
+.settings-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.setting-item {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.setting-item:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.1);
+}
+
+.setting-info {
+    flex: 1;
+}
+
+.setting-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.setting-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 30px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--primary-green);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(30px);
+}
+
+/* -Time Picker */
+.time-picker-item {
+    cursor: pointer;
+}
+
+.time-display-btn {
+    background: white;
+    border: 2px solid var(--primary-green);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    color: var(--primary-green);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.time-display-btn:hover {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* Time Picker Modal */
+.time-picker-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+}
+
+.time-picker-modal.active {
+    display: block;
+}
+
+.time-picker-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.time-picker-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+.time-picker-header {
+    background: var(--primary-green);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.time-picker-header h5 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.close-picker-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.close-picker-btn:hover {
+    transform: scale(1.1);
+}
+
+.time-picker-body {
+    padding: 20px;
+}
+
+/* AM/PM Toggle */
+.am-pm-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.am-pm-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.am-pm-btn.active {
+    background: var(--primary-green);
+    color: white;
+    border-color: var(--primary-green);
+}
+
+/* Digital Display */
+.digital-time-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.time-input {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.time-input:focus {
+    outline: none;
+    border-color: var(--primary-green);
+}
+
+.time-separator {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Clock Face */
+.clock-container {
+    margin: 20px 0;
+}
+
+.clock-face {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    user-select: none;
+}
+
+.clock-number {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.clock-number:hover text {
+    fill: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Clock Mode Toggle */
+.clock-mode-toggle {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-btn.active {
+    background: var(--primary-green);
+    color: white;
+    border-color: var(--primary-green);
+}
+
+/* Footer */
+.time-picker-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-outline-secondary {
+    background: white;
+    border: 2px solid #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    color: white;
+}
+
+/* Setting Action Button */
+.setting-action-btn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.setting-action-btn:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-2px);
+}
+
+/* -Feedback Modal */
+.feedback-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+}
+
+.feedback-modal.active {
+    display: block;
+}
+
+.feedback-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.feedback-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 450px;
+    overflow: hidden;
+}
+
+.feedback-header {
+    background: var(--primary-green);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.feedback-header h5 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.close-modal-btn:hover {
+    transform: scale(1.1);
+}
+
+.feedback-body {
+    padding: 25px;
+}
+
+.feedback-description {
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.email-display {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.email-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.email-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+}
+
+.email-text {
+    flex: 1;
+    color: var(--primary-green);
+    font-weight: 600;
+    font-size: 1rem;
+    word-break: break-all;
+}
+
+.copy-email-btn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.copy-email-btn:hover {
+    background: var(--primary-green-dark);
+}
+
+.copy-email-btn:active {
+    transform: scale(0.95);
+}
+
+.copy-feedback {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--primary-green);
+    font-weight: 600;
+    text-align: center;
+    min-height: 20px;
+}
+
+/* Delete Button */
+.danger-btn {
+    background: #dc3545;
+    position: relative;
+    overflow: hidden;
+}
+
+.danger-btn:hover {
+    background: #c82333;
+}
+
+.danger-btn.holding {
+    background: #bd2130;
+}
+
+.danger-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: left 3s linear;
+}
+
+.danger-btn.holding::before {
+    left: 100%;
+}
+
+/* Delete Modal */
+.delete-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+}
+
+.delete-modal.active {
+    display: block;
+}
+
+.delete-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.delete-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 450px;
+    overflow: hidden;
+}
+
+.delete-header {
+    background: #dc3545;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.delete-warning-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.delete-header h5 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.delete-body {
+    padding: 25px;
+}
+
+.delete-description {
+    color: #646464;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.delete-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.delete-list li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #6c757d;
+}
+
+.delete-list li::before {
+    content: '•';
+    position: absolute;
+    left: 10px;
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.delete-warning {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 12px;
+    color: #856404;
+    text-align: center;
+    margin: 0;
+}
+
+.delete-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* Advanced Options */
+.advanced-header {
+    cursor: pointer;
+    user-select: none;
+}
+
+.dropdown-icon {
+    font-size: 1.5rem;
+    color: #6c757d;
+    transition: transform 0.3s;
+}
+
+.dropdown-icon.rotated {
+    transform: rotate(-180deg);
+}
+
+.advanced-options-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease;
+}
+
+.advanced-options-content.open {
+    max-height: 500px; /* Adjust based on content */
+}
+
+.advanced-item {
+    margin-left: 20px;
+    border-left: 3px solid var(--primary-green);
+    background: #f8f9fa;
+}
+
+.secondary-btn {
+    background: #6c757d;
+}
+
+.secondary-btn:hover {
+    background: #5a6268;
+}

@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <title>Entrenamiento en Progreso</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/workout_session.css' %}">
+</head>
+<body>
+    <!-- Rest Screen (hidden) -->
+    <div class="rest-screen" id="restScreen" style="display: none;">
+        <div class="rest-title">¡Descanso!</div>
+        <div class="rest-timer" id="restTimer">30</div>
+        <div class="rest-next-exercise">
+            Siguiente: <strong id="nextExerciseName"></strong>
+        </div>
+        <button class="rest-skip-btn" onclick="skipRest()">
+            <i class="bi bi-skip-forward-fill"></i> Saltar Descanso
+        </button>
+    </div>
+    
+    <!-- Completion Screen (hidden) -->
+    <div class="completion-screen" id="completionScreen" style="display: none;">
+        <div class="completion-icon">🎉</div>
+        <div class="completion-title">¡Entrenamiento Finalizado!</div>
+        <div class="completion-message">Excelente trabajo. Has terminado todos los ejercicios.</div>
+        <a href="{% url 'exercises' %}" class="completion-btn">
+            <i class="bi bi-house-fill"></i> Volver al Inicio
+        </a>
+    </div>
+    
+    <!-- Main Workout Screen -->
+    <div id="workoutScreen">
+        <!-- Header -->
+        <div class="workout-header">
+            <div class="header-controls">
+                <button class="control-btn exit-btn" onclick="exitWorkout()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                
+                <div class="progress-container">
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+                    </div>
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                </div>
+                
+                <button class="control-btn next-btn" onclick="nextExercise()">
+                    <i class="bi bi-skip-forward-fill"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content-area">
+            <h1 class="exercise-name" id="exerciseName">Cargando...</h1>
+            
+            <div class="exercise-image-container">
+                <img id="exerciseImage" class="exercise-image" src="" alt="" style="display: none;">
+                <div id="exerciseImagePlaceholder" class="exercise-image-placeholder">
+                    <i class="bi bi-image"></i>
+                </div>
+            </div>
+            
+            <div class="exercise-equipment" id="exerciseEquipment">
+                <i class="bi bi-box-seam"></i>
+                <span id="equipmentText">Sin equipamiento</span>
+            </div>
+            
+            <div class="exercise-description" id="exerciseDescription">
+                Descripción del ejercicio...
+            </div>
+        </div>
+        
+        <!-- Bottom Counter -->
+        <div class="exercise-counter">
+            <span id="currentExerciseNum">1</span> / <span id="totalExercises">30</span>
+        </div>
+    </div>
+    
+    <script>
+        // Constants from Django
+        window.APP = window.APP || {};
+        APP.workout = APP.workout || {};
+        APP.workout.csrfToken = "{{ csrf_token }}";
+        APP.workout.workoutId = {{ workout.id }};
+        APP.workout.exercises = {{ exercises_json|safe }};
+        APP.workout.restDuration = {{ workout.rest_duration }};
+        APP.workout.exercisesUrl = "{% url 'exercises' %}";
+        APP.workout.completeWorkoutUrl = "{% url 'complete_workout' workout.id %}";
+    </script>
+    <script src="{% static 'js/workout_session.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Ajustes{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container settings-container">
+    <!-- Sounds -->
+    {% comment %} <div class="setting-item">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-volume-up"></i> Sonidos
+            </div>
+        </div>
+        <label class="toggle-switch">
+            <input type="checkbox" id="soundsToggle">
+            <span class="toggle-slider"></span>
+        </label>
+    </div> {% endcomment %}
+    <!-- Dark Mode -->
+    <div class="setting-item">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-moon-stars"></i> Modo Oscuro
+            </div>
+        </div>
+        <label class="toggle-switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="toggle-slider"></span>
+        </label>
+    </div>
+    <!-- Reminders -->
+    <div class="setting-item">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-bell"></i> Recordatorios
+            </div>
+        </div>
+        <label class="toggle-switch">
+            <input type="checkbox" id="remindersToggle" {% if reminders_enabled %}checked{% endif %}>
+            <span class="toggle-slider"></span>
+        </label>
+    </div>
+
+    <!-- Reminder Time Picker -->
+    <div class="setting-item time-picker-item" id="reminderTimeSection" style="{% if not reminders_enabled %}display: none;{% endif %}">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-clock"></i> Hora del Recordatorio
+            </div>
+            <div class="setting-description">
+                Elige la hora para recibir notificaciones
+            </div>
+        </div>
+        <button class="time-display-btn" id="timeDisplayBtn">
+            <i class="bi bi-clock"></i>
+            <span id="selectedTimeDisplay">{{ display_time }}</span>
+        </button>
+    </div>
+
+    <!-- Time Picker Modal -->
+    <div class="time-picker-modal" id="timePickerModal">
+        <div class="time-picker-overlay" onclick="closeTimePicker()"></div>
+        <div class="time-picker-container">
+            <div class="time-picker-header">
+                <h5>Seleccionar Hora</h5>
+                <button class="close-picker-btn" onclick="closeTimePicker()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="time-picker-body">
+                <!-- AM/PM Toggle -->
+                <div class="am-pm-toggle">
+                    <button class="am-pm-btn active" id="amBtn" onclick="toggleAMPM('AM')">AM</button>
+                    <button class="am-pm-btn" id="pmBtn" onclick="toggleAMPM('PM')">PM</button>
+                </div>
+                
+                <!-- Digital Display -->
+                <div class="digital-time-display">
+                    <input class="time-input" id="hourInput" min="1" max="12" value="09" onchange="updateFromInput()">
+                    <span class="time-separator">:</span>
+                    <input class="time-input" id="minuteInput" min="0" max="59" value="00" onchange="updateFromInput()">
+                </div>
+                
+                <!-- Clock Face for Hours -->
+                <div class="clock-container" id="hourClock">
+                    <svg class="clock-face" viewBox="0 0 300 300">
+                        <circle cx="150" cy="150" r="140" fill="#f8f9fa" stroke="#e0e0e0" stroke-width="2"/>
+                        <!-- Hour markers will be added by JavaScript -->
+                        <g id="hourMarkers"></g>
+                        <!-- Selection indicator -->
+                        <line id="hourHand" x1="150" y1="150" x2="60" y2="50" stroke="var(--primary-green)" stroke-width="3" stroke-linecap="round"/>
+                        <circle id="hourDot" cx="150" cy="50" r="20" fill="var(--primary-green)" opacity="0.7"/>
+                        <circle cx="150" cy="150" r="8" fill="var(--primary-green)"/>
+                    </svg>
+                </div>
+                
+                <!-- Clock Face for Minutes -->
+                <div class="clock-container" id="minuteClock" style="display: none;">
+                    <svg class="clock-face" viewBox="0 0 300 300">
+                        <circle cx="150" cy="150" r="140" fill="#f8f9fa" stroke="#e0e0e0" stroke-width="2"/>
+                        <!-- Minute markers will be added by JavaScript -->
+                        <g id="minuteMarkers"></g>
+                        <!-- Selection indicator -->
+                        <line id="minuteHand" x1="150" y1="150" x2="150" y2="50" stroke="var(--primary-green)" stroke-width="3" stroke-linecap="round"/>
+                        <circle id="minuteDot" cx="150" cy="50" r="20" fill="var(--primary-green)" opacity="0.7"/>
+                        <circle cx="150" cy="150" r="8" fill="var(--primary-green)"/>
+                    </svg>
+                </div>
+                
+                <!-- Mode Toggle -->
+                <div class="clock-mode-toggle">
+                    <button class="mode-btn active" id="hourModeBtn" onclick="switchClockMode('hour')">Hora</button>
+                    <button class="mode-btn" id="minuteModeBtn" onclick="switchClockMode('minute')">Minutos</button>
+                </div>
+            </div>
+            
+            <div class="time-picker-footer">
+                <button class="btn btn-outline-secondary" onclick="closeTimePicker()">Cancelar</button>
+                <button class="btn btn-primary" onclick="confirmTime()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Toggle -->
+    {% comment %} <div class="setting-item">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-file-text"></i> UI grande
+            </div>
+            <div class="setting-description">
+                Activar/Desactivar UI grande
+            </div>
+        </div>
+        <label class="toggle-switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="toggle-slider"></span>
+        </label>
+    </div> {% endcomment %}
+    <!-- Advanced Options Dropdown -->
+    <div class="setting-item advanced-header" onclick="toggleAdvancedOptions()">
+        <div class="setting-info">
+            <div class="setting-title">
+                <i class="bi bi-gear-fill"></i> Opciones Avanzadas
+            </div>
+            <div class="setting-description">
+                Configuraciones adicionales del sistema
+            </div>
+        </div>
+        <i class="bi bi-chevron-down dropdown-icon" id="advancedIcon"></i>
+    </div>
+
+    <!-- Advanced Options -->
+    <div class="advanced-options-content" id="advancedOptionsContent">
+        <!-- Change Group -->
+        <div class="setting-item advanced-item">
+            <div class="setting-info">
+                <div class="setting-title">
+                    <i class="bi bi-people"></i> Cambiar Grupo
+                </div>
+                <div class="setting-description">
+                    Modificar tu grupo de entrenamiento
+                </div>
+            </div>
+            <button class="setting-action-btn secondary-btn" id="changeGroupBtn">
+                <i class="bi bi-arrow-repeat"></i> Cambiar
+            </button>
+        </div>
+        <!-- Send Feedback -->
+        <div class="setting-item advanced-item">
+            <div class="setting-info">
+                <div class="setting-title">
+                    <i class="bi bi-envelope"></i> Enviar Feedback
+                </div>
+                <div class="setting-description">
+                    Comparte tus comentarios y sugerencias
+                </div>
+            </div>
+            <button class="setting-action-btn" onclick="openFeedbackModal()">
+                <i class="bi bi-chat-dots"></i> Contactar
+            </button>
+        </div>
+            <!-- Delete Button -->
+        <div class="setting-item advanced-item">
+            <div class="setting-info">
+                <div class="setting-title">
+                    <i class="bi bi-trash"></i> Eliminar Datos
+                </div>
+                <div class="setting-description">
+                    Restablecer todas las estadísticas
+                </div>
+            </div>
+            <button class="setting-action-btn danger-btn" id="deleteDataBtnId">
+                <i class="bi bi-exclamation-triangle"></i> Mantén presionado
+            </button>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-overlay" onclick="closeFeedbackModal()"></div>
+        <div class="feedback-container">
+            <div class="feedback-header">
+                <h5>Enviar Feedback</h5>
+                <button class="close-modal-btn" onclick="closeFeedbackModal()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="feedback-body">
+                <p class="feedback-description">
+                    Nos encantaría escuchar tus comentarios, sugerencias o reportar cualquier problema.
+                </p>
+                
+                <div class="email-display">
+                    <div class="email-label">Email de contacto:</div>
+                    <div class="email-box">
+                        <span class="email-text" id="feedbackEmail">FitnessDeZero@gmail.com</span>
+                        <button class="copy-email-btn" onclick="copyEmail()" title="Copiar email">
+                            <i class="bi bi-clipboard" id="copyIcon"></i>
+                        </button>
+                    </div>
+                    <div class="copy-feedback" id="copyFeedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="delete-overlay" onclick="closeDeleteModal()"></div>
+        <div class="delete-container">
+            <div class="delete-header">
+                <i class="bi bi-exclamation-triangle-fill delete-warning-icon"></i>
+                <h5>¿Eliminar todos los datos?</h5>
+            </div>
+            
+            <div class="delete-body">
+                <p class="delete-description">
+                    Esta acción eliminará permanentemente:
+                </p>
+                <ul class="delete-list">
+                    <li>Todas las sesiones de entrenamiento</li>
+                    <li>Progreso diario y rachas</li>
+                    <li>Tiempo total ejercitado</li>
+                </ul>
+                <p class="delete-warning">
+                    <strong>Esta acción no puede deshacerse.</strong>
+                </p>
+            </div>
+            
+            <div class="delete-footer">
+                <button class="btn btn-outline-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="bi bi-trash-fill"></i> Eliminar Datos
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% block extra_js %}
+    <script>
+        // Constants from Django
+        window.APP = window.APP || {};
+        APP.urls = APP.urls || {};
+        APP.urls.toggleReminders = "{% url 'toggle_reminders' %}";
+        APP.urls.updateReminderTimeUrl = "{% url 'update_reminder_time' %}";
+        APP.urls.deleteDataUrl = "{% url 'delete_all_data' %}";
+        APP.urls.changeGroupUrl = "{% url 'reset_group' %}";
+    </script>
+    <script src="{% static 'js/time_picker.js' %}"></script>
+    <script src="{% static 'js/feedback.js' %}"></script>
+    <script src="{% static 'js/delete_data.js' %}"></script>
+    <script src="{% static 'js/advanced_options.js' %}"></script>
+    <script src="{% static 'js/dark_mode.js' %}"></script>
+    <script>initializeTimeFromServer({{ reminder_hour }}, {{ reminder_minute }}, '{{ reminder_period }}');</script>
+{% endblock %}
+{% endblock %}

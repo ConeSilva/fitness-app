@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Estadísticas{% endblock %}
+
+{% block extra_css %}
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/statistics.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Daily Speedometer Tracker -->
+    <div class="speedometer-container">
+        <h2 class="speedometer-title">Progreso Diario</h2>
+        <div class="speedometer">
+            <svg class="speedometer-arc" viewBox="0 0 200 100">
+                <!-- Background arc -->
+                <path d="M 10 100 A 90 90 0 0 1 190 100" 
+                      fill="none" 
+                      stroke="#e0e0e0" 
+                      stroke-width="20" 
+                      stroke-linecap="round"/>
+                <!-- Gradient arc -->
+                <defs>
+                    <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#28a745;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ffc107;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#dc3545;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M 10 100 A 90 90 0 0 1 190 100" 
+                      fill="none" 
+                      stroke="url(#speedGradient)" 
+                      stroke-width="20" 
+                      stroke-linecap="round"
+                      stroke-dasharray="283"
+                      stroke-dashoffset="{{ speedometer_offset }}"
+                      style="transition: stroke-dashoffset 0.5s ease;"/>
+            </svg>
+            <div class="speedometer-needle" style="transform: rotate({{ needle_angle }}deg);"></div>
+            <div class="speedometer-center"></div>
+        </div>
+        <div class="speedometer-value">{{ daily_exercises }}</div>
+        <div class="speedometer-label">Ejercicios completados hoy (max. 30)</div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-fire"></i>
+            </div>
+            <div class="stat-value">{{ current_streak }}</div>
+            <div class="stat-label">Dias Consecutivos</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-trophy"></i>
+            </div>
+            <div class="stat-value">{{ longest_streak }}</div>
+            <div class="stat-label">Racha Mas Larga</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="stat-value">{{ total_time }}</div>
+            <div class="stat-label">Tiempo Total Ejercitado</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-graph-up"></i>
+            </div>
+            <div class="stat-value">{{ average_time }}</div>
+            <div class="stat-label">Promedio de Tiempo por Día</div>
+        </div>
+    </div>
+    
+    <!-- BMI Calculator Section -->
+    <div class="bmi-section">
+        <h3 class="bmi-title">Calculadora de IMC</h3>
+        <p class="text-muted mb-3">Calcula tu Índice de Masa Corporal</p>
+        <button class="btn btn-primary bmi-calculate-btn" data-bs-toggle="modal" data-bs-target="#bmiModal">
+            <i class="bi bi-calculator"></i> Calcular IMC
+        </button>
+    </div>
+</div>
+
+<!-- BMI Modal -->
+<div class="modal fade" id="bmiModal" tabindex="-1" aria-labelledby="bmiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bmiModalLabel">
+                    <i class="bi bi-calculator"></i> Calculadora de IMC
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="bmi-input-group">
+                    <label for="weightInput">Peso (kg)</label>
+                    <input id="weightInput" class="form-control" placeholder="Ej: 70" step="0.1" min="1">
+                </div>
+                
+                <div class="bmi-input-group">
+                    <label for="heightInput">Altura (cm)</label>
+                    <input id="heightInput" class="form-control" placeholder="Ej: 170" step="0.1" min="1">
+                </div>
+                
+                <button class="btn btn-primary w-100" onclick="calculateBMI()">
+                    Calcular
+                </button>
+                
+                <div class="bmi-result" id="bmiResult">
+                    <div class="bmi-result-value" id="bmiValue">--</div>
+                    <div class="bmi-result-category" id="bmiCategory">--</div>
+                    <div class="bmi-result-description" id="bmiDescription">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/statistics.js' %}"></script>
+{% endblock %}

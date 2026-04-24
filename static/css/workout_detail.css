@@ -1,0 +1,196 @@
+:root {
+    --primary-green: #28a745;
+    --primary-green-dark: #218838;
+}
+
+body {
+    background-color: #ffffff;
+    padding-top: 75px;
+    padding-bottom: 40px;
+}
+
+/* Header */
+.workout-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-green);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.workout-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex: 1;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.back-btn {
+    color: white;
+    font-size: 1.8rem;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.back-btn:hover {
+    color: white;
+    transform: translateX(-3px);
+}
+
+/* Section headers */
+.section-header {
+    background-color: #f8f9fa;
+    padding: 15px 20px;
+    margin: 30px 0 20px 0;
+    border-left: 5px solid var(--primary-green);
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.section-header:first-of-type {
+    margin-top: 20px;
+}
+
+/* Exercise card */
+.exercise-item {
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.exercise-number {
+    display: inline-block;
+    background-color: var(--primary-green);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 35px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.exercise-name {
+    display: inline;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.exercise-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 15px 0;
+    background-color: #f8f9fa;
+}
+
+.exercise-image-placeholder {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    margin: 15px 0;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #6c757d;
+}
+
+.exercise-meta {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+.meta-item i {
+    font-size: 1.2rem;
+    color: var(--primary-green);
+}
+
+.exercise-description {
+    margin-top: 15px;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.content-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Dark Mode for standalone pages */
+html.dark-mode {
+    background-color: #1a1a1a;
+}
+
+html.dark-mode body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    padding-top: 75px;
+    padding-bottom: 40px;
+}
+
+html.dark-mode .content-container {
+    background-color: #1a1a1a;
+}
+
+.dark-mode .workout-header,
+.dark-mode .exercise-header {
+    background-color: #2d5016;
+}
+
+.dark-mode .section-header {
+    background-color: #2a2a2a;
+    color: #4caf50;
+}
+
+.dark-mode .exercise-item {
+    background-color: #2a2a2a;
+    border-color: #404040;
+}
+
+.dark-mode .exercise-name {
+    color: #e0e0e0;
+}
+
+.dark-mode .meta-item {
+    color: #999;
+}
+
+.dark-mode .exercise-description {
+    color: #ccc;
+}
+
+.dark-mode .exercise-image-placeholder {
+    background-color: #333;
+    color: #666;
+}
+
+.dark-mode .exercise-meta {
+    background-color: #2a2a2a;
+}
